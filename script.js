@@ -826,7 +826,7 @@ const app = {
     document.getElementById('confirm-btn').classList.add('hidden');
     const nextBtn = document.getElementById('next-btn');
     nextBtn.classList.add('hidden');
-    nextBtn.textContent = isLast ? 'Review & Submit ➡️' : 'Next ➡️';
+    nextBtn.textContent = isLast ? '✅ Submit My Answers' : 'Next ➡️';
 
     this.selectedIndices = new Set();
     this.questionLocked  = false;
@@ -931,7 +931,7 @@ const app = {
   nextQuestion() {
     stopActiveSpeech();
     if (this.currentIndex + 1 >= this.currentBank.length) {
-      this.showConfirmSubmit();
+      this._finishSession();
     } else {
       this.currentIndex++;
       this.renderQuestion();
